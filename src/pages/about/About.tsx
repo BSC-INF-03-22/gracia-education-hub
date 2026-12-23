@@ -109,7 +109,7 @@ const teamMembers = [
   {
     number: "05",
     name: "Cosmas Davison Simenti",
-    position: "Finance and Investments Officer",
+    position: "Designer lead",
     photo: "6.png",
     confirmed: false,
   },
