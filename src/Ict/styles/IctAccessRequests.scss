@@ -1,0 +1,370 @@
+
+.ict-access-requests {
+  width: 100%;
+  color: #173b2c;
+}
+
+.ict-access-requests .ict-demo-notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 18px;
+  margin: 22px 0;
+  background: #edf3ee;
+  border-left: 4px solid #e98532;
+  color: #285b43;
+}
+
+.ict-demo-notice div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ict-demo-notice strong {
+  font-size: 13px;
+}
+
+.ict-demo-notice span {
+  color: #66776c;
+  font-size: 12px;
+}
+
+.ict-request-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.ict-request-stat {
+  padding: 21px;
+  background: #fff;
+  border: 1px solid #e2eae3;
+  border-top: 3px solid #285b43;
+}
+
+.ict-request-stat:nth-child(2) {
+  border-top-color: #e98532;
+}
+
+.ict-request-stat:nth-child(3) {
+  border-top-color: #b75c4c;
+}
+
+.ict-request-stat span {
+  display: block;
+  color: #718075;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.ict-request-stat strong {
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.ict-request-panel {
+  background: #fff;
+  border: 1px solid #e2eae3;
+}
+
+.ict-request-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 21px;
+  border-bottom: 1px solid #e8eee9;
+}
+
+.ict-request-toolbar h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: #173b2c;
+}
+
+.ict-request-toolbar p {
+  margin: 0;
+  font-size: 12px;
+  color: #78867c;
+}
+
+.ict-request-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ict-request-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid #dce6dd;
+  min-width: 220px;
+  color: #718075;
+}
+
+.ict-request-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font: inherit;
+  font-size: 12px;
+  color: #173b2c;
+}
+
+.ict-request-controls select {
+  padding: 10px;
+  border: 1px solid #dce6dd;
+  background: #fff;
+  color: #285b43;
+  font-size: 12px;
+  outline: none;
+}
+
+.ict-request-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ict-request-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+.ict-request-table th {
+  padding: 14px 16px;
+  background: #f6f8f6;
+  color: #617267;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ict-request-table td {
+  padding: 16px;
+  border-bottom: 1px solid #edf1ed;
+  color: #45594b;
+  font-size: 12px;
+}
+
+.ict-request-person {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ict-request-person strong {
+  color: #173b2c;
+  font-size: 12px;
+}
+
+.ict-request-person span {
+  color: #829087;
+  font-size: 11px;
+}
+
+.ict-request-status {
+  display: inline-block;
+  padding: 5px 9px;
+  font-size: 10px;
+  font-weight: 700;
+  background: #edf3ee;
+  color: #285b43;
+}
+
+.ict-request-status.pending {
+  background: #fff3e7;
+  color: #a75b1e;
+}
+
+.ict-request-status.approved {
+  background: #e8f3eb;
+  color: #285b43;
+}
+
+.ict-request-status.rejected {
+  background: #f9eae8;
+  color: #a34439;
+}
+
+.ict-request-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid #dce6dd;
+  background: #fff;
+  color: #285b43;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ict-request-view:hover {
+  background: #edf3ee;
+}
+
+.ict-request-empty {
+  text-align: center;
+  padding: 35px !important;
+  color: #829087 !important;
+}
+
+.ict-request-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(16, 45, 34, 0.55);
+}
+
+.ict-request-modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 25px;
+  background: #fff;
+  border-top: 4px solid #e98532;
+}
+
+.ict-request-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.ict-request-modal-header span {
+  color: #e98532;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.ict-request-modal-header h3 {
+  margin: 7px 0 0;
+  color: #173b2c;
+  font-size: 19px;
+}
+
+.ict-request-close {
+  display: flex;
+  padding: 6px;
+  border: none;
+  background: #edf3ee;
+  color: #285b43;
+  cursor: pointer;
+}
+
+.ict-request-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf1ed;
+}
+
+.ict-request-detail span {
+  color: #839087;
+  font-size: 11px;
+}
+
+.ict-request-detail strong {
+  color: #173b2c;
+  font-size: 13px;
+}
+
+.ict-request-detail small,
+.ict-request-detail p {
+  margin: 0;
+  color: #66776c;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ict-request-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.ict-request-modal-actions button,
+.ict-request-done {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 15px;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ict-request-reject {
+  background: #f9eae8;
+  color: #a34439;
+}
+
+.ict-request-approve {
+  background: #285b43;
+  color: #fff;
+}
+
+.ict-request-done {
+  margin-top: 22px;
+  background: #285b43;
+  color: #fff;
+}
+
+@media (max-width: 850px) {
+  .ict-request-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ict-request-controls {
+    flex-wrap: wrap;
+  }
+
+  .ict-request-search {
+    flex: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .ict-request-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .ict-request-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ict-request-search {
+    min-width: 0;
+  }
+
+  .ict-request-modal-actions {
+    flex-direction: column;
+  }
+
+  .ict-request-modal-actions button {
+    width: 100%;
+  }
+}

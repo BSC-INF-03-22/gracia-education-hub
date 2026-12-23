@@ -1,0 +1,622 @@
+
+$green: #285b43;
+$dark-green: #173b2c;
+$deep-green: #102d22;
+$orange: #e98532;
+$light-green: #edf3ee;
+$text: #34453a;
+$muted: #738078;
+$border: #e5ebe6;
+$white: #ffffff;
+
+/* PAGE HERO */
+
+.subscription-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 390px;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      110deg,
+      rgba(16, 45, 34, 0.98),
+      rgba(40, 91, 67, 0.93)
+    );
+}
+
+.subscription-hero::after {
+  content: "";
+  position: absolute;
+  right: -100px;
+  bottom: -220px;
+  width: 500px;
+  height: 500px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transform: rotate(45deg);
+}
+
+.subscription-hero-content {
+  position: relative;
+  z-index: 1;
+  padding-block: 85px;
+  color: $white;
+}
+
+.subscription-eyebrow,
+.subscription-label {
+  display: inline-block;
+  color: $orange;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.subscription-hero h1 {
+  max-width: 700px;
+  margin-top: 20px;
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 5vw, 60px);
+  font-weight: 600;
+  line-height: 1.13;
+}
+
+.subscription-hero h1 span {
+  display: block;
+  color: $orange;
+}
+
+.subscription-hero-content > div > p {
+  max-width: 590px;
+  margin-top: 20px;
+  color: #d8e5dc;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.subscription-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+  color: #d0ddd3;
+  font-size: 11px;
+}
+
+.subscription-breadcrumb a {
+  color: $orange;
+}
+
+.subscription-breadcrumb a:hover {
+  color: $white;
+}
+
+/* SUBSCRIPTION PLANS */
+
+.subscription-plans {
+  background: $white;
+}
+
+.subscription-section-heading {
+  max-width: 700px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.subscription-section-heading h2,
+.payment-heading h2 {
+  margin-top: 16px;
+  color: $dark-green;
+  font-family: Georgia, serif;
+  font-size: clamp(29px, 3.5vw, 42px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.subscription-section-heading > p {
+  margin-top: 16px;
+  color: $muted;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.subscription-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.subscription-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 32px 28px;
+  border: 1px solid $border;
+  background: $white;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.subscription-card:hover {
+  transform: translateY(-6px);
+  border-color: $orange;
+  box-shadow: 0 18px 38px rgba(23, 59, 44, 0.09);
+}
+
+.subscription-card-featured {
+  border: 2px solid $green;
+}
+
+.subscription-popular {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 9px 14px;
+  background: $green;
+  color: $white;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.subscription-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.subscription-plan-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  background: $light-green;
+  color: $green;
+}
+
+.subscription-card-featured .subscription-plan-icon {
+  background: #fff0e5;
+  color: $orange;
+}
+
+.subscription-duration {
+  color: $muted;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.subscription-card h3 {
+  margin-top: 26px;
+  color: $dark-green;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.subscription-description {
+  min-height: 48px;
+  margin-top: 10px;
+  color: $muted;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.subscription-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 26px;
+  color: $green;
+}
+
+.subscription-currency {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.subscription-price strong {
+  font-size: clamp(34px, 3vw, 43px);
+  font-weight: 750;
+  letter-spacing: -1.5px;
+}
+
+.subscription-period {
+  margin-top: 4px;
+  color: $muted;
+  font-size: 11px;
+}
+
+.subscription-divider {
+  height: 1px;
+  margin-block: 25px;
+  background: $border;
+}
+
+.subscription-features {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 30px;
+  list-style: none;
+}
+
+.subscription-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  color: $text;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.subscription-features li svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: $green;
+}
+
+.subscription-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: auto;
+  padding: 13px 15px;
+  background: $green;
+  color: $white;
+  font-size: 11px;
+  font-weight: 750;
+  text-align: center;
+  transition: background 0.25s ease;
+}
+
+.subscription-button:hover {
+  background: $orange;
+}
+
+.subscription-note {
+  margin-top: 30px;
+  color: $muted;
+  font-size: 11px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* PAYMENT OPTIONS */
+
+.payment-section {
+  background: #f6f8f5;
+}
+
+.payment-heading {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  gap: 65px;
+  align-items: end;
+  margin-bottom: 40px;
+}
+
+.payment-heading > p {
+  color: $muted;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.payment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.payment-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 225px;
+  padding: 27px;
+  border: 1px solid $border;
+  background: $white;
+  transition: all 0.25s ease;
+}
+
+.payment-card:hover {
+  border-color: $orange;
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(23, 59, 44, 0.07);
+}
+
+.payment-brand-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  color: $white;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.payment-brand-icon.mpamba {
+  background: #d92532;
+}
+
+.payment-brand-icon.airtel {
+  background: #ed1c24;
+}
+
+.payment-brand-icon.national-bank {
+  background: $green;
+}
+
+.payment-card-content {
+  margin-top: 23px;
+}
+
+.payment-category {
+  color: $orange;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.payment-card h3 {
+  margin-top: 8px;
+  color: $dark-green;
+  font-family: Georgia, serif;
+  font-size: 21px;
+}
+
+.payment-card p {
+  margin-top: 10px;
+  color: $muted;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.payment-card-arrow {
+  position: absolute;
+  right: 25px;
+  top: 42px;
+  color: $orange;
+}
+
+.payment-information {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+  margin-top: 35px;
+  padding: 30px;
+  border-left: 4px solid $orange;
+  background: $white;
+}
+
+.payment-information-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: $light-green;
+  color: $green;
+}
+
+.payment-information h3 {
+  color: $dark-green;
+  font-family: Georgia, serif;
+  font-size: 20px;
+}
+
+.payment-information p {
+  max-width: 750px;
+  margin-top: 10px;
+  color: $muted;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.payment-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 17px;
+  color: $green;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.payment-contact-link svg {
+  color: $orange;
+  transition: transform 0.2s ease;
+}
+
+.payment-contact-link:hover svg {
+  transform: translateX(5px);
+}
+
+/* CLOSING SECTION */
+
+.subscription-closing {
+  padding-block: 85px;
+  background: $deep-green;
+  text-align: center;
+}
+
+.subscription-closing-content {
+  max-width: 760px;
+}
+
+.subscription-closing h2 {
+  margin-top: 18px;
+  color: $white;
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.subscription-closing h2 span {
+  display: block;
+  color: $orange;
+}
+
+.subscription-closing-content > p {
+  max-width: 570px;
+  margin: 20px auto 30px;
+  color: #c7d5cb;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.subscription-closing-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 22px;
+  background: $orange;
+  color: $white;
+  font-size: 12px;
+  font-weight: 750;
+  transition: all 0.25s ease;
+}
+
+.subscription-closing-button:hover {
+  background: $white;
+  color: $green;
+  transform: translateY(-3px);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .subscription-grid {
+    gap: 14px;
+  }
+
+  .subscription-card {
+    padding: 25px 20px;
+  }
+
+  .payment-heading {
+    gap: 35px;
+  }
+
+  .payment-grid {
+    gap: 12px;
+  }
+
+  .payment-card {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 700px) {
+  .subscription-hero {
+    min-height: 350px;
+  }
+
+  .subscription-hero-content {
+    padding-block: 65px;
+  }
+
+  .subscription-hero h1 {
+    font-size: 39px;
+  }
+
+  .subscription-grid,
+  .payment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .subscription-card {
+    padding: 30px;
+  }
+
+  .subscription-description {
+    min-height: auto;
+  }
+
+  .payment-heading {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .payment-card {
+    min-height: 190px;
+  }
+
+  .payment-information {
+    padding: 23px;
+  }
+
+  .subscription-closing {
+    padding-block: 65px;
+  }
+}
+
+@media (max-width: 420px) {
+  .subscription-hero h1 {
+    font-size: 33px;
+  }
+
+  .subscription-card {
+    padding: 24px;
+  }
+
+  .payment-information {
+    flex-direction: column;
+  }
+
+  .subscription-section-heading h2,
+  .payment-heading h2 {
+    font-size: 30px;
+  }
+}
+/* =========================================================
+   PAYMENT METHOD LOGOS
+   Large original logos without coloured backgrounds
+========================================================= */
+
+.payment-brand-icon {
+  width: 130px;
+  height: 105px;
+  min-width: 130px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0;
+
+  overflow: visible;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    filter: none;
+  }
+}
+
+/* Keep the original logos untouched */
+.payment-brand-icon.mpamba,
+.payment-brand-icon.airtel,
+.payment-brand-icon.national-bank {
+  background: transparent !important;
+}

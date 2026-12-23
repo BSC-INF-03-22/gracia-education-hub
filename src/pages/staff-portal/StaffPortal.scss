@@ -1,0 +1,408 @@
+
+
+/* STAFF PORTAL — SAME VISUAL DESIGN */
+
+.staff-access-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 40px 20px;
+  font-family: inherit;
+
+  background:
+    radial-gradient(
+      ellipse at 12% 12%,
+      rgba(233, 133, 50, 0.15),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 90% 90%,
+      rgba(113, 157, 127, 0.18),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #102d22 0%,
+      #173b2c 52%,
+      #285b43 100%
+    );
+}
+
+.staff-access-page::before,
+.staff-access-page::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.staff-access-page::before {
+  width: 560px;
+  height: 560px;
+  top: -310px;
+  right: -170px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transform: rotate(45deg);
+}
+
+.staff-access-page::after {
+  width: 430px;
+  height: 430px;
+  bottom: -270px;
+  left: -140px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transform: rotate(45deg);
+}
+
+.staff-access-card {
+  --access-green: #285b43;
+  --access-dark: #173b2c;
+  --access-deep: #102d22;
+  --access-orange: #e98532;
+  --access-muted: #78847c;
+
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  padding: 34px 34px 27px;
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-top: 4px solid var(--access-orange);
+  border-radius: 16px;
+
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.24),
+    0 10px 25px rgba(0, 0, 0, 0.09);
+
+  animation: staffCardAppear 0.6s ease both;
+}
+
+@keyframes staffCardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* BRIEFCASE EMBLEM */
+
+.staff-briefcase-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: #edf4ee;
+  border: 1px solid #e0ebe2;
+  color: #285b43;
+}
+
+/* HEADING */
+
+.staff-access-heading {
+  text-align: center;
+  margin-bottom: 27px;
+}
+
+.staff-access-label {
+  display: inline-block;
+  margin-bottom: 9px;
+  color: #285b43;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.staff-access-heading h1 {
+  margin: 0 0 9px;
+  color: #102d22;
+  font-size: 26px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  line-height: 1.25;
+}
+
+.staff-access-heading p {
+  max-width: 285px;
+  margin: 0 auto;
+  color: #78847c;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* FORM */
+
+.staff-access-form {
+  width: 100%;
+}
+
+.staff-form-group {
+  margin-bottom: 19px;
+}
+
+.staff-form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #293c30;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.staff-form-group input {
+  display: block;
+  width: 100%;
+  height: 47px;
+  padding: 0 13px;
+
+  border: 1px solid #e1e8e2;
+  border-radius: 7px;
+  outline: none;
+
+  background: #f8faf8;
+  color: #102d22;
+
+  font-family: inherit;
+  font-size: 12px;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.staff-form-group input::placeholder {
+  color: #a2ada5;
+  font-size: 11px;
+}
+
+.staff-form-group input:hover {
+  border-color: #b9c9bc;
+  background: #ffffff;
+}
+
+.staff-form-group input:focus {
+  border-color: #285b43;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(40, 91, 67, 0.09);
+}
+
+/* PASSWORD */
+
+.staff-password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.staff-password-wrapper input {
+  padding-right: 60px;
+}
+
+.staff-password-toggle {
+  position: absolute;
+  right: 13px;
+  padding: 5px 0;
+  border: none;
+  background: transparent;
+  color: #285b43;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.staff-password-toggle:hover {
+  color: #e98532;
+}
+
+/* FORGOT PASSWORD */
+
+.staff-forgot-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -7px;
+  margin-bottom: 21px;
+}
+
+.staff-forgot-link {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #285b43;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.staff-forgot-link:hover {
+  color: #e98532;
+  text-decoration: underline;
+}
+
+/* SIGN IN BUTTON */
+
+.staff-signin-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 47px;
+  padding: 0 18px;
+
+  border: 1px solid #285b43;
+  border-radius: 7px;
+
+  background: #285b43;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.staff-signin-button:hover {
+  background: #173b2c;
+  border-color: #173b2c;
+  box-shadow: 0 7px 15px rgba(23, 59, 44, 0.18);
+  transform: translateY(-1px);
+}
+
+.staff-signin-button:active {
+  transform: translateY(0);
+}
+
+/* FEEDBACK */
+
+.staff-access-message {
+  margin: 16px 0 0;
+  padding: 11px 12px;
+  border-left: 3px solid #e98532;
+  border-radius: 4px;
+  background: #f2f6f2;
+  color: #285b43;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* FOOTER */
+
+.staff-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 25px;
+
+  color: #9aa69d;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.staff-footer-line {
+  width: 25px;
+  height: 1px;
+  background: #e5ebe6;
+}
+
+/* ACCESSIBILITY */
+
+.staff-signin-button:focus-visible,
+.staff-forgot-link:focus-visible,
+.staff-password-toggle:focus-visible {
+  outline: 2px solid #e98532;
+  outline-offset: 3px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .staff-access-page {
+    min-height: 100svh;
+    padding: 25px 16px;
+  }
+
+  .staff-access-card {
+    max-width: 390px;
+    padding: 32px 25px 25px;
+    border-radius: 14px;
+  }
+
+  .staff-briefcase-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .staff-access-heading h1 {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 380px) {
+  .staff-access-card {
+    padding: 29px 21px 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .staff-access-card {
+    animation: none;
+  }
+
+  .staff-access-page *,
+  .staff-access-page *::before,
+  .staff-access-page *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+/* GRACIA OFFICIAL LOGO */
+
+.staff-access-logo-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0 auto 22px;
+  text-decoration: none;
+}
+
+.staff-access-logo {
+  display: block;
+  width: 250px;
+  max-width: 100%;
+  height: 105px;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+}
+
+@media (max-width: 480px) {
+  .staff-access-logo {
+    width: 215px;
+    height: 90px;
+  }
+}

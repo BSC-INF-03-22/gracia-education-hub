@@ -1,0 +1,952 @@
+@use "../../styles/variables" as *;
+
+/* =========================================================
+   BRAND COLOURS
+========================================================= */
+
+$gracia-green: #285b43;
+$gracia-dark: #173b2c;
+$gracia-deep: #102d22;
+$gracia-orange: #e98532;
+$gracia-light: #edf3ee;
+$gracia-muted: #b8c9bd;
+$gracia-white: #ffffff;
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: $gracia-white;
+  box-shadow: 0 3px 16px rgba(20, 48, 34, 0.055);
+}
+
+/* =========================================================
+   UTILITY BAR
+========================================================= */
+
+.utility-bar {
+  background: $gracia-dark;
+  color: $gracia-white;
+}
+
+.utility-inner {
+  min-height: 37px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.utility-location,
+.utility-portals,
+.utility-portal {
+  display: flex;
+  align-items: center;
+}
+
+.utility-location {
+  gap: 8px;
+  color: #d5e0d8;
+  font-size: 10px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+
+  svg {
+    color: $gracia-orange;
+  }
+}
+
+.utility-portals {
+  gap: 16px;
+}
+
+.utility-portal {
+  gap: 7px;
+  color: $gracia-white;
+  font-size: 11px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+
+  svg:first-child {
+    color: $gracia-orange;
+  }
+
+  svg:last-child {
+    opacity: 0.65;
+  }
+
+  &:hover {
+    color: $gracia-orange;
+  }
+}
+
+.utility-divider {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* =========================================================
+   MAIN NAVIGATION BAR
+========================================================= */
+
+.main-header {
+  background: $gracia-white;
+}
+
+.nav-container {
+  position: relative;
+  width: min(100% - 48px, $container-width);
+  min-height: 82px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+  color: $gracia-green;
+}
+
+.brand-mark {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: $gracia-green;
+  color: $gracia-white;
+  font-family: Georgia, serif;
+  font-size: 29px;
+  font-weight: 700;
+  transition: background 0.25s ease;
+}
+
+.brand:hover .brand-mark {
+  background: $gracia-orange;
+}
+
+.brand-name {
+  display: block;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  line-height: 1.1;
+
+  small {
+    display: block;
+    margin-top: 5px;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2.7px;
+  }
+}
+
+/* =========================================================
+   MAIN NAVIGATION LINKS
+========================================================= */
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+}
+
+.nav-item {
+  position: relative;
+  height: 82px;
+  display: flex;
+  align-items: center;
+
+  /* Dropdown visibility */
+  &:hover > .nav-dropdown,
+  &:focus-within > .nav-dropdown,
+  &.dropdown-active > .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  &:hover .nav-link,
+  &:focus-within .nav-link {
+    color: $gracia-green;
+  }
+
+  &:hover .nav-dropdown-toggle,
+  &:focus-within .nav-dropdown-toggle {
+    color: $gracia-orange;
+  }
+}
+
+.nav-link-wrapper {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.nav-link {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  color: #34453a;
+  font-size: 12px;
+  font-weight: 650;
+  transition: color 0.2s ease;
+
+  &::after {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: $gracia-orange;
+    content: "";
+    transition: width 0.25s ease;
+  }
+
+  &:hover {
+    color: $gracia-green;
+  }
+
+  &:hover::after {
+    width: 100%;
+  }
+}
+
+.nav-dropdown-toggle {
+  width: 23px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #526157;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.nav-chevron {
+  transition: transform 0.2s ease;
+}
+
+.nav-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+/* =========================================================
+   UNIVERSAL NAVIGATION DROPDOWNS
+========================================================= */
+
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% - 2px);
+  left: -18px;
+  z-index: 1001;
+  width: 250px;
+  padding: 13px;
+  background: $gracia-white;
+  border: 1px solid #e7ece8;
+  border-top: 3px solid $gracia-orange;
+  box-shadow: 0 14px 35px rgba(20, 48, 34, 0.13);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px);
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s ease;
+
+  .dropdown-heading {
+    display: block;
+    padding: 8px 10px 12px;
+    color: #87958b;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+  }
+
+  .dropdown-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 10px;
+    color: #435349;
+    font-size: 12px;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+
+    &:hover {
+      padding-left: 15px;
+      background: $gracia-light;
+      color: $gracia-green;
+    }
+
+    svg {
+      flex-shrink: 0;
+      color: $gracia-orange;
+    }
+  }
+}
+
+/* =========================================================
+   CONTACT BUTTON
+========================================================= */
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 18px;
+  background: $gracia-orange;
+  color: $gracia-white;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+
+  &:hover {
+    background: $gracia-green;
+    transform: translateY(-2px);
+  }
+}
+
+/* =========================================================
+   MOBILE NAVIGATION CONTROLS
+========================================================= */
+
+.mobile-menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid #e3eae5;
+  border-radius: 4px;
+  background: $gracia-white;
+  color: $gracia-green;
+  cursor: pointer;
+}
+
+.mobile-portal-links {
+  display: none;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.site-footer {
+  overflow: hidden;
+  background: $gracia-deep;
+  color: $gracia-white;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.7fr 0.9fr 1.1fr 1.35fr;
+  gap: 45px;
+  padding-block: 72px 65px;
+}
+
+/* =========================================================
+   FOOTER BRAND
+========================================================= */
+
+.footer-logo {
+  color: $gracia-white;
+
+  .brand-mark {
+    background: $gracia-orange;
+    color: $gracia-deep;
+  }
+
+  &:hover .brand-mark {
+    background: $gracia-white;
+  }
+}
+
+.footer-brand > p {
+  max-width: 330px;
+  margin-top: 20px;
+  color: $gracia-muted;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.footer-brand .footer-tagline {
+  margin-top: 25px;
+  color: $gracia-white;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.footer-brand .footer-description {
+  margin-top: 12px;
+}
+
+.footer-brand-accent {
+  width: 48px;
+  height: 3px;
+  margin-top: 22px;
+  background: $gracia-orange;
+}
+
+/* =========================================================
+   FOOTER LINKS
+========================================================= */
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+
+  h3 {
+    position: relative;
+    margin-bottom: 12px;
+    padding-bottom: 13px;
+    color: $gracia-white;
+    font-size: 13px;
+    font-weight: 750;
+    letter-spacing: 0.5px;
+
+    &::after {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 30px;
+      height: 2px;
+      background: $gracia-orange;
+      content: "";
+    }
+  }
+
+  > a {
+    color: $gracia-muted;
+    font-size: 12px;
+    transition: all 0.2s ease;
+
+    &:hover {
+      padding-left: 4px;
+      color: $gracia-orange;
+    }
+  }
+}
+
+/* =========================================================
+   FOOTER PORTAL LINKS
+========================================================= */
+
+.footer-portals {
+  .footer-portal-link {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 3px;
+    color: $gracia-white;
+    transition: all 0.25s ease;
+
+    > svg:first-child {
+      flex-shrink: 0;
+      color: $gracia-orange;
+    }
+
+    > svg:last-child {
+      flex-shrink: 0;
+      margin-left: auto;
+      color: $gracia-muted;
+    }
+
+    span {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    small {
+      color: $gracia-muted;
+      font-size: 9px;
+      font-weight: 400;
+    }
+
+    &:hover {
+      padding-left: 15px;
+      border-color: $gracia-orange;
+      background: rgba(255, 255, 255, 0.045);
+    }
+  }
+}
+
+/* =========================================================
+   FOOTER CONTACT DETAILS
+========================================================= */
+
+.footer-contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+
+  div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: $gracia-muted;
+    font-size: 11px;
+  }
+
+  svg {
+    color: $gracia-orange;
+  }
+}
+
+/* =========================================================
+   FOOTER BOTTOM
+========================================================= */
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.footer-bottom-inner {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  p {
+    color: #a9bcb0;
+    font-size: 10px;
+  }
+}
+
+.footer-bottom-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  a {
+    color: #a9bcb0;
+    font-size: 10px;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $gracia-orange;
+    }
+  }
+
+  .back-to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+  .nav-container {
+    gap: 15px;
+  }
+
+  .main-nav {
+    gap: 15px;
+  }
+
+  .brand-name {
+    font-size: 17px;
+  }
+
+  .nav-link {
+    font-size: 11px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 35px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* =========================================================
+   MOBILE NAVIGATION
+========================================================= */
+
+@media (max-width: 800px) {
+  .utility-inner {
+    min-height: 36px;
+  }
+
+  .utility-location {
+    font-size: 9px;
+  }
+
+  .utility-portals {
+    gap: 10px;
+  }
+
+  .utility-portal {
+    font-size: 10px;
+  }
+
+  .nav-container {
+    min-height: 72px;
+  }
+
+  .mobile-menu-toggle {
+    display: grid;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
+  .main-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+
+    display: none;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+
+    padding: 12px 24px 24px;
+    background: $gracia-white;
+    border-top: 1px solid #edf0ed;
+    box-shadow: 0 14px 25px rgba(20, 48, 34, 0.12);
+
+    &.is-open {
+      display: flex;
+    }
+  }
+
+  .nav-item {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-bottom: 1px solid #edf0ed;
+
+    &:hover > .nav-dropdown,
+    &:focus-within > .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+  }
+
+  .nav-link-wrapper {
+    min-height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-link {
+    min-height: 49px;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .nav-dropdown-toggle {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+  }
+
+  .nav-dropdown {
+    position: static;
+    display: none;
+    width: 100%;
+
+    padding: 8px 10px;
+    border: 0;
+    border-left: 2px solid $gracia-orange;
+    box-shadow: none;
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+
+    &.dropdown-open {
+      display: block;
+    }
+  }
+
+  .mobile-portal-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 18px;
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: $gracia-light;
+      color: $gracia-green;
+      font-size: 12px;
+      font-weight: 700;
+
+      svg:last-child {
+        margin-left: auto;
+        color: $gracia-orange;
+      }
+    }
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 30px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 520px) {
+  .utility-inner {
+    width: calc(100% - 28px);
+  }
+
+  .utility-location {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+
+  .utility-location svg {
+    display: none;
+  }
+
+  .utility-portals {
+    gap: 8px;
+  }
+
+  .utility-portal {
+    gap: 4px;
+    font-size: 9px;
+
+    svg:last-child {
+      display: none;
+    }
+  }
+
+  .utility-divider {
+    height: 13px;
+  }
+
+  .nav-container {
+    width: calc(100% - 32px);
+  }
+
+  .brand-mark {
+    width: 41px;
+    height: 41px;
+    font-size: 25px;
+  }
+
+  .brand-name {
+    font-size: 16px;
+
+    small {
+      font-size: 7px;
+    }
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 20px;
+    padding-block: 50px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-links h3 {
+    font-size: 12px;
+  }
+
+  .footer-links > a {
+    font-size: 11px;
+  }
+
+  .footer-portals {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    padding-block: 20px;
+  }
+
+  .footer-bottom-links {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
+
+/* =========================================================
+   FOOTER SOCIAL MEDIA LINKS
+========================================================= */
+
+.footer-social {
+  .footer-social-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 0;
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    svg:first-child {
+      flex-shrink: 0;
+      color: #e98532;
+    }
+
+    svg:last-child {
+      margin-left: auto;
+      opacity: 0.65;
+    }
+
+    &:hover {
+      color: #e98532;
+    }
+  }
+}
+
+.footer-social-description {
+  margin-top: 12px;
+  color: #b8c9bd;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   GRACIA OFFICIAL LOGO
+========================================================= */
+
+.brand-logo {
+  display: block;
+  width: auto;
+  object-fit: contain;
+  object-position: left center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* NAVBAR LOGO */
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.navbar-brand-logo {
+  width: 225px;
+  height: 75px;
+  max-width: 100%;
+}
+
+/* FOOTER LOGO */
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.footer-brand-logo {
+  width: 255px;
+  height: 100px;
+  max-width: 100%;
+}
+
+/* RESPONSIVE LOGO SIZES */
+
+@media (max-width: 1050px) {
+  .navbar-brand-logo {
+    width: 190px;
+    height: 68px;
+  }
+}
+
+@media (max-width: 800px) {
+  .navbar-brand-logo {
+    width: 175px;
+    height: 62px;
+  }
+
+  .footer-brand-logo {
+    width: 230px;
+    height: 90px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-brand-logo {
+    width: 150px;
+    height: 55px;
+  }
+
+  .footer-brand-logo {
+    width: 210px;
+    height: 85px;
+  }
+}

@@ -1,0 +1,218 @@
+
+/* =========================================
+   GRACIA EDUCATION HUB
+   ICT OVERVIEW
+========================================= */
+
+.ict-overview {
+  width: 100%;
+}
+
+/* STATISTICS GRID */
+
+.ict-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+/* ADMINISTRATIVE TOOLS */
+
+.ict-quick-actions {
+  margin-top: 25px;
+}
+
+.ict-quick-heading {
+  margin-bottom: 18px;
+}
+
+.ict-quick-heading h2 {
+  margin: 0;
+  color: #173b2c;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ict-quick-heading p {
+  margin: 7px 0 0;
+  color: #718078;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ict-panel-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: #e98532;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+/* QUICK ACCESS CARDS */
+
+.ict-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ict-quick-card {
+  min-height: 155px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: #ffffff;
+  border: 1px solid #dce7de;
+  border-top: 3px solid #285b43;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ict-quick-card:nth-child(even) {
+  border-top-color: #e98532;
+}
+
+.ict-quick-card:hover {
+  background: #f5f8f5;
+  border-color: #285b43;
+}
+
+.ict-quick-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+  border-radius: 4px;
+}
+
+.ict-quick-icon.green {
+  background: #edf3ee;
+  color: #285b43;
+}
+
+.ict-quick-icon.orange {
+  background: #fff0e3;
+  color: #e98532;
+}
+
+.ict-quick-card strong {
+  margin-bottom: 7px;
+  color: #173b2c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ict-quick-card span {
+  color: #718078;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.ict-quick-card > svg {
+  margin-top: auto;
+  padding-top: 12px;
+  color: #e98532;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .ict-stat-grid,
+  .ict-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .ict-stat-grid,
+  .ict-quick-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ict-quick-card {
+    min-height: 140px;
+  }
+}
+
+/* =========================================
+   ICT STATISTICS CARDS
+========================================= */
+
+.ict-overview .ict-stat-card {
+  min-width: 0;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #dce7de;
+  border-left: 4px solid #285b43;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ict-overview .ict-stat-orange {
+  border-left-color: #e98532;
+}
+
+.ict-overview .ict-stat-red {
+  border-left-color: #c94b43;
+}
+
+.ict-overview .ict-stat-blue {
+  border-left-color: #285b43;
+}
+
+.ict-overview .ict-stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ict-overview .ict-stat-label {
+  color: #718078;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ict-overview .ict-stat-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #285b43;
+  background: #edf3ee;
+  border-radius: 4px;
+}
+
+.ict-overview .ict-stat-orange .ict-stat-icon {
+  color: #e98532;
+  background: #fff0e3;
+}
+
+.ict-overview .ict-stat-red .ict-stat-icon {
+  color: #c94b43;
+  background: #fceeed;
+}
+
+.ict-overview .ict-stat-value {
+  color: #173b2c;
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ict-overview .ict-stat-description {
+  margin: 0;
+  color: #718078;
+  font-size: 11px;
+  line-height: 1.5;
+}

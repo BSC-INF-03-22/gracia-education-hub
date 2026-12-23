@@ -1,0 +1,293 @@
+
+/* =========================================
+   CEO NOTIFICATION PANEL
+========================================= */
+
+.ceo-notification-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ceo-notification-panel {
+  position: absolute;
+  top: calc(100% + 15px);
+  right: -30px;
+  width: 360px;
+  max-width: calc(100vw - 30px);
+  background: #ffffff;
+  border: 1px solid #e5ebe6;
+  border-radius: 13px;
+  box-shadow: 0 15px 45px rgba(16, 45, 34, 0.15);
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.ceo-notification-heading {
+  padding: 17px 19px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #edf1ed;
+}
+
+.ceo-notification-heading div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ceo-notification-heading strong {
+  color: #173b2c;
+  font-size: 14px;
+}
+
+.ceo-notification-heading span {
+  font-size: 11px;
+  color: #78867c;
+}
+
+.ceo-notification-heading button {
+  border: none;
+  background: transparent;
+  color: #6b786f;
+  cursor: pointer;
+  display: flex;
+}
+
+.ceo-security-notification {
+  display: flex;
+  gap: 12px;
+  padding: 18px;
+  background: #fffaf4;
+}
+
+.ceo-security-notification-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #fff0dc;
+  color: #d47a24;
+  border-radius: 10px;
+}
+
+.ceo-security-notification strong {
+  font-size: 13px;
+  color: #173b2c;
+}
+
+.ceo-security-notification p {
+  font-size: 12px;
+  line-height: 1.65;
+  color: #59675e;
+  margin: 7px 0;
+}
+
+.ceo-security-notification span {
+  font-size: 10px;
+  color: #9a7955;
+}
+
+.ceo-empty-notifications {
+  padding: 28px 18px;
+  text-align: center;
+  color: #87948a;
+}
+
+.ceo-empty-notifications p {
+  font-size: 12px;
+}
+
+.ceo-logout-button {
+  border: 1px solid #e6ebe7;
+  background: #ffffff;
+  color: #53665a;
+  border-radius: 8px;
+  padding: 9px 11px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  transition: 0.2s ease;
+}
+
+.ceo-logout-button:hover {
+  color: #b54735;
+  border-color: #e8c9c3;
+  background: #fff8f6;
+}
+
+/* =========================================
+   CEO INACTIVITY SECURITY MODAL
+========================================= */
+
+.ceo-security-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(9, 27, 19, 0.76);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.ceo-security-modal {
+  width: 100%;
+  max-width: 465px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 35px;
+  text-align: center;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
+  animation: ceoSecurityAppear 0.25s ease;
+}
+
+@keyframes ceoSecurityAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ceo-security-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  display: grid;
+  place-items: center;
+  color: #d77a28;
+  background: #fff2e1;
+  border-radius: 50%;
+}
+
+.ceo-security-label {
+  color: #d77a28;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.ceo-security-modal h2 {
+  color: #173b2c;
+  font-size: 23px;
+  margin: 12px 0;
+}
+
+.ceo-security-modal > p {
+  color: #66746a;
+  font-size: 13px;
+  line-height: 1.75;
+  margin-bottom: 22px;
+}
+
+.ceo-countdown {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  color: #bd6322;
+  margin: 20px 0 12px;
+}
+
+.ceo-countdown strong {
+  font-size: 27px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ceo-countdown span {
+  font-size: 12px;
+  color: #879187;
+}
+
+.ceo-security-progress {
+  height: 6px;
+  background: #f0eee9;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+.ceo-security-progress div {
+  height: 100%;
+  background: #e98532;
+  border-radius: inherit;
+  transition: width 0.25s linear;
+}
+
+.ceo-security-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ceo-security-actions button {
+  width: 100%;
+  min-height: 45px;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition: 0.2s ease;
+}
+
+.ceo-stay-button {
+  border: none;
+  background: #285b43;
+  color: #ffffff;
+}
+
+.ceo-stay-button:hover {
+  background: #173b2c;
+}
+
+.ceo-exit-button {
+  background: #ffffff;
+  border: 1px solid #e5e9e5;
+  color: #9c4638;
+}
+
+.ceo-exit-button:hover {
+  background: #fff6f4;
+}
+
+.ceo-security-modal small {
+  display: block;
+  margin-top: 20px;
+  color: #8a968c;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .ceo-security-modal {
+    padding: 25px 20px;
+  }
+
+  .ceo-security-modal h2 {
+    font-size: 20px;
+  }
+
+  .ceo-notification-panel {
+    right: -55px;
+  }
+
+  .ceo-logout-button span {
+    display: none;
+  }
+}

@@ -1,0 +1,397 @@
+
+/* =========================================
+   GRACIA EDUCATION HUB
+   ICT — ROLES & PERMISSIONS
+========================================= */
+
+.ict-roles-page {
+  width: 100%;
+  padding-bottom: 35px;
+}
+
+/* DEMONSTRATION NOTICE */
+
+.ict-roles-page .ict-demo-notice {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px 20px;
+  margin: 25px 0 30px;
+  background: #fff8f0;
+  border: 1px solid #f2dfca;
+  border-left: 4px solid #e98532;
+  color: #79512f;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ict-demo-notice svg {
+  flex-shrink: 0;
+  color: #e98532;
+}
+
+/* MAIN LAYOUT */
+
+.ict-role-layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 25px;
+  align-items: start;
+}
+
+/* SYSTEM ROLES PANEL */
+
+.ict-role-list-panel,
+.ict-permission-panel {
+  background: #ffffff;
+  border: 1px solid #dce7de;
+  border-radius: 5px;
+}
+
+.ict-role-list-panel {
+  padding: 24px 20px;
+}
+
+.ict-role-panel-heading {
+  padding: 0 5px 20px;
+  border-bottom: 1px solid #e8eee9;
+}
+
+.ict-role-panel-heading h2 {
+  margin: 0;
+  color: #173b2c;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.ict-role-panel-heading p {
+  margin: 8px 0 0;
+  color: #718078;
+  font-size: 13px;
+}
+
+.ict-role-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 18px;
+}
+
+.ict-role-option {
+  width: 100%;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 13px;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid #e5ece6;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ict-role-option:hover {
+  background: #f5f8f5;
+  border-color: #b8c9bd;
+}
+
+.ict-role-option.active {
+  background: #edf3ee;
+  border-color: #285b43;
+}
+
+.ict-role-option-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #edf3ee;
+  color: #285b43;
+  border-radius: 4px;
+}
+
+.ict-role-option.active .ict-role-option-icon {
+  background: #285b43;
+  color: #ffffff;
+}
+
+.ict-role-option-text {
+  min-width: 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ict-role-option-text strong {
+  color: #173b2c;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ict-role-option-text small {
+  color: #718078;
+  font-size: 12px;
+}
+
+.ict-role-selected {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #285b43;
+  flex-shrink: 0;
+}
+
+/* PERMISSIONS PANEL */
+
+.ict-permission-panel {
+  padding: 27px;
+}
+
+.ict-permission-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #e8eee9;
+}
+
+.ict-panel-eyebrow {
+  display: block;
+  margin-bottom: 11px;
+  color: #e98532;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.ict-permission-heading h2 {
+  margin: 0;
+  color: #173b2c;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.ict-permission-heading p {
+  max-width: 480px;
+  margin: 10px 0 0;
+  color: #718078;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ict-permission-count {
+  min-width: 135px;
+  padding: 15px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: #edf3ee;
+  border-left: 3px solid #285b43;
+  border-radius: 3px;
+}
+
+.ict-permission-count strong {
+  color: #285b43;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.ict-permission-count span {
+  color: #617368;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* PERMISSIONS HEADING */
+
+.ict-permission-list-heading {
+  padding: 25px 0 17px;
+}
+
+.ict-permission-list-heading h3 {
+  margin: 0;
+  color: #173b2c;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.ict-permission-list-heading p {
+  margin: 8px 0 0;
+  color: #718078;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* INDIVIDUAL PERMISSIONS */
+
+.ict-permission-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ict-permission-row {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 16px;
+  background: #ffffff;
+  border: 1px solid #e5ece6;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ict-permission-row:hover {
+  background: #f7faf7;
+  border-color: #b8c9bd;
+}
+
+.ict-permission-info {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #34483c;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ict-permission-check {
+  width: 25px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #8a9890;
+  background: #f1f4f1;
+  border-radius: 3px;
+}
+
+.ict-permission-row:has(input:checked) {
+  background: #f5f8f5;
+  border-color: #cbdacf;
+}
+
+.ict-permission-row:has(input:checked) .ict-permission-check {
+  color: #ffffff;
+  background: #285b43;
+}
+
+.ict-permission-row input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: #285b43;
+  cursor: pointer;
+}
+
+/* FOOTER */
+
+.ict-permission-footer {
+  margin-top: 22px;
+  padding-top: 17px;
+  border-top: 1px solid #e8eee9;
+  color: #718078;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .ict-role-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .ict-permission-panel {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 800px) {
+  .ict-role-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ict-role-list-panel {
+    padding: 20px;
+  }
+
+  .ict-role-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .ict-role-list {
+    grid-template-columns: 1fr;
+  }
+
+  .ict-permission-panel {
+    padding: 18px;
+  }
+
+  .ict-permission-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ict-permission-count {
+    width: 100%;
+  }
+
+  .ict-permission-row {
+    padding: 13px 11px;
+  }
+}
+
+/* ROLE PERMISSION GROUPS */
+
+.ict-permission-group {
+  margin-bottom: 27px;
+}
+
+.ict-permission-group h4 {
+  margin: 0 0 13px;
+  padding-bottom: 11px;
+  color: #285b43;
+  font-size: 13px;
+  font-weight: 700;
+  border-bottom: 1px solid #e5ece6;
+}
+
+.ict-permission-reset {
+  padding: 9px 15px;
+  color: #285b43;
+  background: #edf3ee;
+  border: 1px solid #cbdacf;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ict-permission-reset:hover {
+  color: #ffffff;
+  background: #285b43;
+}
+
+.ict-permission-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+

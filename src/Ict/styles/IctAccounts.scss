@@ -1,0 +1,488 @@
+
+.ict-accounts {
+  width: 100%;
+}
+
+.ict-account-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin: 28px 0;
+}
+
+.ict-account-stat {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e5ece6;
+  border-radius: 6px;
+
+  span,
+  strong {
+    display: block;
+  }
+
+  span {
+    color: #89958d;
+    font-size: 11px;
+    margin-bottom: 7px;
+  }
+
+  strong {
+    color: #173b2c;
+    font-size: 24px;
+  }
+}
+
+.ict-account-stat-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+
+  &.green {
+    background: #edf3ee;
+    color: #285b43;
+  }
+
+  &.orange {
+    background: #fff0e3;
+    color: #e98532;
+  }
+
+  &.red {
+    background: #fceeed;
+    color: #c94b43;
+  }
+}
+
+.ict-account-panel {
+  background: #fff;
+  border: 1px solid #e5ece6;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.ict-account-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 23px 24px;
+  border-bottom: 1px solid #edf1ed;
+
+  h2 {
+    margin: 0;
+    color: #173b2c;
+    font-size: 17px;
+  }
+
+  p {
+    margin: 6px 0 0;
+    color: #89958d;
+    font-size: 11px;
+  }
+}
+
+.ict-add-account-button {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 5px;
+  background: #285b43;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: #173b2c;
+  }
+}
+
+.ict-account-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 24px;
+
+  select {
+    height: 39px;
+    min-width: 125px;
+    padding: 0 11px;
+    border: 1px solid #e5ece6;
+    border-radius: 5px;
+    background: #fff;
+    color: #526359;
+    font: inherit;
+    font-size: 11px;
+    outline-color: #285b43;
+  }
+}
+
+.ict-account-search {
+  height: 39px;
+  flex: 1;
+  min-width: 160px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px solid #e5ece6;
+  border-radius: 5px;
+  color: #89958d;
+
+  input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    color: #26372e;
+    background: transparent;
+    font: inherit;
+    font-size: 11px;
+  }
+}
+
+.ict-account-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ict-account-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+
+  th {
+    padding: 14px 20px;
+    background: #f8faf8;
+    color: #89958d;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-align: left;
+  }
+
+  td {
+    padding: 15px 20px;
+    border-bottom: 1px solid #edf1ed;
+    color: #64736a;
+    font-size: 11px;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  tbody tr:hover {
+    background: #fbfcfb;
+  }
+}
+
+.ict-account-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  strong {
+    color: #26372e;
+    font-size: 11px;
+    font-weight: 600;
+  }
+}
+
+.ict-account-avatar {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #edf3ee;
+  color: #285b43;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ict-account-role {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 4px;
+  background: #edf3ee;
+  color: #285b43;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.ict-account-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 600;
+
+  &::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  &.active {
+    color: #285b43;
+
+    &::before {
+      background: #3b9a65;
+    }
+  }
+
+  &.suspended {
+    color: #c94b43;
+
+    &::before {
+      background: #c94b43;
+    }
+  }
+}
+
+.ict-account-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 9px;
+  border: 1px solid #e5ece6;
+  border-radius: 4px;
+  background: #fff;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+
+  &.suspend {
+    color: #b34c43;
+  }
+
+  &.reactivate {
+    color: #285b43;
+  }
+
+  &:hover {
+    background: #f6f8f6;
+  }
+}
+
+.ict-account-empty {
+  padding: 35px !important;
+  text-align: center;
+  color: #89958d !important;
+}
+
+.ict-account-table-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 24px;
+  border-top: 1px solid #edf1ed;
+  color: #89958d;
+  font-size: 10px;
+
+  span {
+    color: #e98532;
+    font-weight: 600;
+  }
+}
+
+/* CREATE ACCOUNT MODAL */
+
+.ict-account-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(16, 45, 34, 0.48);
+}
+
+.ict-account-modal {
+  width: 100%;
+  max-width: 460px;
+  padding: 25px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.16);
+}
+
+.ict-account-modal-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+
+  span {
+    color: #e98532;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+  }
+
+  h2 {
+    margin: 7px 0 0;
+    color: #173b2c;
+    font-size: 19px;
+  }
+
+  > button {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 5px;
+    background: #edf3ee;
+    color: #285b43;
+    cursor: pointer;
+  }
+}
+
+.ict-account-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #526359;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  input,
+  select {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #e0e8e1;
+    border-radius: 5px;
+    background: #fff;
+    color: #26372e;
+    font: inherit;
+    font-size: 12px;
+    outline-color: #285b43;
+  }
+}
+
+.ict-account-form-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px;
+  border-radius: 5px;
+  background: #edf3ee;
+  color: #526359;
+  font-size: 10px;
+  line-height: 1.6;
+
+  svg {
+    flex-shrink: 0;
+    color: #285b43;
+  }
+}
+
+.ict-account-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 5px;
+
+  button {
+    min-height: 39px;
+    padding: 0 15px;
+    border-radius: 5px;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+}
+
+.ict-account-cancel {
+  border: 1px solid #e0e8e1;
+  background: #fff;
+  color: #526359;
+}
+
+.ict-account-submit {
+  border: 0;
+  background: #285b43;
+  color: #fff;
+
+  &:hover {
+    background: #173b2c;
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+  .ict-account-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .ict-account-panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ict-account-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  .ict-account-toolbar select,
+  .ict-account-search {
+    width: 100%;
+  }
+
+  .ict-account-stats {
+    gap: 10px;
+  }
+
+  .ict-account-stat {
+    padding: 13px;
+    gap: 9px;
+  }
+
+  .ict-account-stat-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .ict-account-stat strong {
+    font-size: 20px;
+  }
+
+  .ict-account-table-footer {
+    padding: 13px;
+  }
+}
+
+@media (max-width: 430px) {
+  .ict-account-stats {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,450 @@
+
+.ceo-finance-page {
+  width: 100%;
+  padding-bottom: 35px;
+  color: #23352c;
+
+  .finance-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 27px;
+
+    h1 {
+      margin: 7px 0;
+      color: #173b2c;
+      font-size: clamp(25px, 3vw, 32px);
+      font-weight: 750;
+    }
+
+    p {
+      max-width: 650px;
+      margin: 0;
+      color: #78867e;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+  }
+
+  .finance-eyebrow {
+    color: #e98532;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  .finance-period-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    border: 1px solid #e5ebe6;
+    border-radius: 9px;
+    background: #fff;
+    color: #405248;
+    font-size: 12px;
+    font-weight: 650;
+  }
+
+  .finance-banner {
+    min-height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px 38px;
+    margin-bottom: 24px;
+    border-radius: 15px;
+    background: linear-gradient(110deg, #173b2c, #285b43);
+    color: #fff;
+
+    > div:first-child {
+      max-width: 600px;
+    }
+
+    span {
+      color: #f3a35f;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    h2 {
+      margin: 12px 0;
+      font-size: clamp(21px, 3vw, 29px);
+      line-height: 1.3;
+    }
+
+    p {
+      max-width: 520px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+  }
+
+  .finance-banner-icon {
+    margin-right: 45px;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .finance-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 32px;
+  }
+
+  .finance-stat-card {
+    padding: 19px;
+    border: 1px solid #e9eee9;
+    border-radius: 12px;
+    background: #fff;
+
+    h3 {
+      margin: 16px 0 6px;
+      color: #173b2c;
+      font-size: 27px;
+    }
+
+    > small {
+      color: #99a39c;
+      font-size: 10px;
+    }
+  }
+
+  .finance-stat-top {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    > span {
+      color: #758178;
+      font-size: 12px;
+      font-weight: 600;
+    }
+  }
+
+  .finance-stat-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+
+    &.green {
+      color: #285b43;
+      background: #eaf3ed;
+    }
+
+    &.orange {
+      color: #d87b29;
+      background: #fff1e5;
+    }
+
+    &.blue {
+      color: #4776b3;
+      background: #edf3fc;
+    }
+
+    &.purple {
+      color: #8064b2;
+      background: #f2eefb;
+    }
+  }
+
+  .finance-content-section {
+    margin-bottom: 30px;
+  }
+
+  .finance-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 17px;
+
+    h2 {
+      margin: 0 0 6px;
+      color: #203b2d;
+      font-size: 17px;
+    }
+
+    p {
+      margin: 0;
+      color: #87938b;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    > svg {
+      color: #e98532;
+      flex-shrink: 0;
+    }
+  }
+
+  .finance-pending-label {
+    padding: 7px 10px;
+    border-radius: 20px;
+    color: #a56a2c;
+    background: #fff4e9;
+    font-size: 9px;
+    font-weight: 800;
+  }
+
+  .finance-chart-placeholder {
+    min-height: 270px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    border: 1px solid #e9eee9;
+    border-radius: 12px;
+    background: #fff;
+    text-align: center;
+
+    h3 {
+      margin: 14px 0 7px;
+      color: #355442;
+      font-size: 14px;
+    }
+
+    > p {
+      max-width: 420px;
+      margin: 0;
+      color: #929c95;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+  }
+
+  .finance-chart-icon {
+    width: 49px;
+    height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    color: #285b43;
+    background: #edf3ee;
+  }
+
+  .finance-chart-legend {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 22px;
+
+    span {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #718077;
+      font-size: 10px;
+    }
+
+    i {
+      width: 8px;
+      height: 8px;
+      display: inline-block;
+      border-radius: 50%;
+    }
+
+    .revenue-dot {
+      background: #285b43;
+    }
+
+    .expense-dot {
+      background: #e98532;
+    }
+  }
+
+  .finance-stream-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+  }
+
+  .finance-stream-card {
+    padding: 21px;
+    border: 1px solid #e9eee9;
+    border-radius: 12px;
+    background: #fff;
+
+    h3 {
+      margin: 16px 0 8px;
+      color: #244533;
+      font-size: 14px;
+    }
+
+    > p {
+      min-height: 42px;
+      margin: 0;
+      color: #87938b;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+  }
+
+  .finance-stream-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: #edf3ee;
+    color: #285b43;
+  }
+
+  .finance-stream-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 13px;
+    margin-top: 16px;
+    border-top: 1px solid #edf0ed;
+
+    span {
+      color: #929d95;
+      font-size: 10px;
+    }
+
+    strong {
+      color: #285b43;
+      font-size: 17px;
+    }
+  }
+
+  .finance-lower-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 18px;
+  }
+
+  .finance-panel {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #e9eee9;
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  .finance-priority-list {
+    margin-top: 17px;
+  }
+
+  .finance-priority-item {
+    min-height: 49px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-bottom: 1px solid #f0f2f0;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    > span {
+      width: 29px;
+      height: 29px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border-radius: 8px;
+      background: #edf3ee;
+      color: #285b43;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    p {
+      flex: 1;
+      margin: 0;
+      color: #53645a;
+      font-size: 12px;
+    }
+
+    > svg {
+      color: #9aa69d;
+    }
+  }
+
+  .finance-report-empty {
+    min-height: 210px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    text-align: center;
+
+    > div {
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #edf3ee;
+      color: #285b43;
+    }
+
+    h3 {
+      margin: 12px 0 7px;
+      color: #355442;
+      font-size: 13px;
+    }
+
+    p {
+      max-width: 300px;
+      margin: 0;
+      color: #929c95;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+  }
+}
+
+@media (max-width: 1050px) {
+  .ceo-finance-page {
+    .finance-stat-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (max-width: 750px) {
+  .ceo-finance-page {
+    .finance-stream-grid,
+    .finance-lower-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .finance-banner {
+      padding: 27px 23px;
+    }
+
+    .finance-banner-icon {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 520px) {
+  .ceo-finance-page {
+    .finance-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .finance-stat-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

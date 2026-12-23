@@ -1,0 +1,45 @@
+
+// Brand colours
+$primary: #1746a2;
+$primary-dark: #103578;
+$primary-light: #eaf1ff;
+$secondary: #f4b400;
+$secondary-dark: #d99d00;
+
+// Neutral colours
+$white: #ffffff;
+$black: #111827;
+$text-primary: #172033;
+$text-secondary: #5f6b7a;
+$text-muted: #8a94a6;
+$background: #f8fafc;
+$surface: #ffffff;
+$border: #e4e8ef;
+
+// Typography
+$font-family: "Inter", "Segoe UI", Arial, sans-serif;
+
+// Layout
+$container-width: 1200px;
+$navbar-height: 80px;
+
+// Border radius
+$radius-sm: 6px;
+$radius-md: 10px;
+$radius-lg: 16px;
+$radius-xl: 24px;
+$radius-full: 999px;
+
+// Shadows
+$shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+$shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+$shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.12);
+
+// Transitions
+$transition-fast: 0.2s ease;
+$transition-normal: 0.3s ease;
+
+// Responsive breakpoints
+$mobile: 576px;
+$tablet: 768px;
+$desktop: 1024px;
