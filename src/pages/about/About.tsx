@@ -34,12 +34,12 @@ import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
 import { siteContent } from "../../data/siteContent";
 
-import institutionImage from "../../assets/images/Gracia Education Hub Students.png";
+import institutionImage from "../../assets/images/optimized/Gracia Education Hub Students.webp";
 
 import "./About.scss";
 
 const teamPhotoFiles = import.meta.glob(
-  "../../assets/images/*.png",
+  "../../assets/images/optimized/*.webp",
   {
     eager: true,
     query: "?url",
@@ -82,49 +82,49 @@ const teamMembers = [
     number: "01",
     name: "Hastings Bwanali Taombe",
     position: "Chief Executive Officer",
-    photo: "2.png",
+    photo: "2.webp",
     confirmed: true,
   },
   {
     number: "02",
     name: "Bright Chifwenthe",
     position: "Chief Executive Officer",
-    photo: "3.png",
+    photo: "3.webp",
     confirmed: true,
   },
   {
     number: "03",
     name: "Emily Manase",
     position: "Marketing and Communication Officer",
-    photo: "4.png",
+    photo: "4.webp",
     confirmed: false,
   },
   {
     number: "04",
     name: "Profile to be updated",
     position: "Programme / Operations Manager",
-    photo: "5.png",
+    photo: "5.webp",
     confirmed: false,
   },
   {
     number: "05",
     name: "Cosmas Davison Simenti",
     position: "Designer lead",
-    photo: "6.png",
+    photo: "6.webp",
     confirmed: false,
   },
   {
     number: "06",
     name: "Paul Matewere",
     position: "ICT and Digital Skills",
-    photo: "8.png",
+    photo: "8.webp",
     confirmed: false,
   },
   {
     number: "07",
     name: "Oscar Taombe",
     position: "Social Media and Digital Marketing",
-    photo: "1.png",
+    photo: "1.webp",
     confirmed: false,
   },
 ];

@@ -21,7 +21,7 @@ import { Link } from "react-router-dom";
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
 
-import institutionImage from "../../assets/images/Gracia Education Hub Students.png";
+import institutionImage from "../../assets/images/optimized/Gracia Education Hub Students.webp";
 
 import "./Contact.scss";
 
@@ -37,7 +37,7 @@ Additional numbered PNG files can be added later.
 */
 
 const teamPhotoFiles = import.meta.glob(
-  "../../assets/images/*.png",
+  "../../assets/images/optimized/*.webp",
   {
     eager: true,
     query: "?url",
@@ -137,7 +137,7 @@ const leadership = [
     number: "01",
     name: "Hastings Bwanali Taombe",
     position: "Chief Executive Officer",
-    photo: "2.png",
+    photo: "2.webp",
     description:
       "Provides executive leadership and strategic direction for Gracia Education Hub.",
   },
@@ -145,7 +145,7 @@ const leadership = [
     number: "02",
     name: "Bright Chifwenthe",
     position: "Chief Executive Officer",
-    photo: "3.png",
+    photo: "3.webp",
     description:
       "Provides executive leadership and contributes to the strategic direction and development of Gracia Education Hub.",
   },

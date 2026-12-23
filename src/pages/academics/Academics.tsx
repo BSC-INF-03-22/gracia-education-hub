@@ -22,10 +22,10 @@ import { Link } from "react-router-dom";
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
 
-import primaryImage from "../../assets/images/primary.png";
+import primaryImage from "../../assets/images/optimized/primary.webp";
 import secondaryImage from "../../assets/images/secondary.jfif";
 import tertiaryImage from "../../assets/images/tertiary.jfif";
-import practicalSkillsImage from "../../assets/images/practical-skills.png";
+import practicalSkillsImage from "../../assets/images/optimized/practical-skills.webp";
 
 import "./Academics.scss";
 

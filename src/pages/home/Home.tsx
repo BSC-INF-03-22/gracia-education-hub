@@ -41,12 +41,12 @@ import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
 import { siteContent } from "../../data/siteContent";
 
-import institutionImage from "../../assets/images/Gracia Education Hub Students.png";
-import primaryImage from "../../assets/images/primary.png";
+import institutionImage from "../../assets/images/optimized/Gracia Education Hub Students.webp";
+import primaryImage from "../../assets/images/optimized/primary.webp";
 import secondaryImage from "../../assets/images/secondary.jfif";
 import tertiaryImage from "../../assets/images/tertiary.jfif";
-import practicalSkillsImage from "../../assets/images/practical-skills.png";
-import ceoImage from "../../assets/images/2.png";
+import practicalSkillsImage from "../../assets/images/optimized/practical-skills.webp";
+import ceoImage from "../../assets/images/optimized/2.webp";
 
 import "./Home.scss";
 
