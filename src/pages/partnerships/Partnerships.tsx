@@ -9,14 +9,12 @@ import {
   Laptop,
   BriefcaseBusiness,
   BookOpen,
-  
   CheckCircle2,
   Phone,
   Mail,
   Copy,
   Smartphone,
-  
-  
+  Check,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -60,9 +58,6 @@ const paymentMethods = [
 
 /* =========================================================
    PARTNERSHIP OPPORTUNITIES
-
-   Corporate Partnerships (02) and Community Development (04)
-   have been removed as requested.
 ========================================================= */
 
 const opportunities = [
@@ -108,18 +103,56 @@ export default function Partnerships() {
   const [partnershipType, setPartnershipType] = useState("");
   const [partnerMessage, setPartnerMessage] = useState("");
 
+  const [copiedNumber, setCopiedNumber] = useState("");
+
   const contactNumber = "265886288400";
 
   /* =========================================================
-     COPY PAYMENT DETAILS
+     COPY PAYMENT DETAILS DIRECTLY TO CLIPBOARD
   ========================================================= */
 
   const copyPaymentDetails = async (number: string) => {
     try {
-      await navigator.clipboard.writeText(number);
-      window.alert("Account number copied successfully.");
-    } catch {
-      window.alert("Unable to copy. Please copy the number manually.");
+      // Modern clipboard API
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(number);
+      } else {
+        // Fallback for browsers without Clipboard API support
+        const textArea = document.createElement("textarea");
+
+        textArea.value = number;
+        textArea.style.position = "fixed";
+        textArea.style.left = "-9999px";
+        textArea.style.top = "0";
+        textArea.setAttribute("readonly", "");
+
+        document.body.appendChild(textArea);
+
+        textArea.focus();
+        textArea.select();
+
+        const successful = document.execCommand("copy");
+
+        document.body.removeChild(textArea);
+
+        if (!successful) {
+          throw new Error("Clipboard copy failed");
+        }
+      }
+
+      // Update button instead of displaying a browser popup
+      setCopiedNumber(number);
+
+      // Automatically restore the button after 2 seconds
+      window.setTimeout(() => {
+        setCopiedNumber((current) =>
+          current === number ? "" : current
+        );
+      }, 2000);
+
+    } catch (error) {
+      console.error("Clipboard error:", error);
+      setCopiedNumber("");
     }
   };
 
@@ -415,9 +448,6 @@ Thank you.
 
         {/* =================================================
             DONATION / PAYMENT SECTION
-
-            Donation pledge form removed.
-            Visitors use the displayed payment details.
         ================================================= */}
 
         <section
@@ -484,13 +514,26 @@ Thank you.
 
                       <button
                         type="button"
-                        aria-label={`Copy ${method.name} account number`}
+                        aria-label={
+                          copiedNumber === method.number
+                            ? `${method.name} account number copied`
+                            : `Copy ${method.name} account number`
+                        }
                         onClick={() =>
                           copyPaymentDetails(method.number)
                         }
                       >
-                        <Copy size={16} />
-                        <span>Copy number</span>
+                        {copiedNumber === method.number ? (
+                          <>
+                            <Check size={16} />
+                            <span>Copied!</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy size={16} />
+                            <span>Copy number</span>
+                          </>
+                        )}
                       </button>
                     </div>
                   </article>

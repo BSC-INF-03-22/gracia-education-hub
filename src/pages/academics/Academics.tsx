@@ -1,4 +1,3 @@
-
 import {
   ArrowRight,
   ArrowUpRight,
@@ -211,6 +210,20 @@ function Academics() {
         <section className="academics-hero">
           <div className="academics-container academics-hero-content">
             <div className="academics-hero-copy">
+              {/* BREADCRUMB: INSIDE THE EXISTING HERO */}
+              <nav className="academics-breadcrumb" aria-label="Breadcrumb">
+                <Link to="/">Home</Link>
+
+                <span
+                  className="academics-breadcrumb-separator"
+                  aria-hidden="true"
+                >
+                  /
+                </span>
+
+                <span aria-current="page">Academics</span>
+              </nav>
+
               <span className="academics-eyebrow">
                 <span className="academics-eyebrow-line" />
                 EDUCATION · TRAINING · DEVELOPMENT
@@ -244,11 +257,14 @@ function Academics() {
               <span className="academics-statement-label">
                 OUR EDUCATIONAL COMMITMENT
               </span>
+
               <p>
                 Knowledge with purpose.
                 <strong> Impact with action.</strong>
               </p>
+
               <span className="academics-statement-rule" />
+
               <span className="academics-statement-caption">
                 Learning that develops knowledge, character, values and
                 practical ability.
@@ -305,6 +321,7 @@ function Academics() {
                 <span className="academics-overline">
                   02 / LEARNING PATHWAYS
                 </span>
+
                 <h2>
                   Learning at
                   <span> every level.</span>
@@ -329,6 +346,7 @@ function Academics() {
                   >
                     <div className="academics-level-image">
                       <img src={level.image} alt={level.title} />
+
                       <span className="academics-level-number">
                         {level.number}
                       </span>
@@ -397,6 +415,7 @@ function Academics() {
                 <span className="academics-overline">
                   03 / LEARNING BEYOND THE CLASSROOM
                 </span>
+
                 <h2>
                   Knowledge that
                   <span> becomes ability.</span>
@@ -423,6 +442,7 @@ function Academics() {
                       <span>
                         {String(index + 1).padStart(2, "0")}
                       </span>
+
                       <AreaIcon size={23} />
                     </div>
 
@@ -437,8 +457,10 @@ function Academics() {
               <div className="academics-development-note-icon">
                 <Laptop size={22} />
               </div>
+
               <div>
                 <strong>Additional courses and training</strong>
+
                 <p>
                   The Hub's vision also includes offering courses and training
                   opportunities in areas that support personal, academic and
@@ -476,6 +498,7 @@ function Academics() {
                   key={principle.number}
                 >
                   <span>{principle.number}</span>
+
                   <div>
                     <h3>{principle.title}</h3>
                     <p>{principle.description}</p>
@@ -493,10 +516,12 @@ function Academics() {
               <span className="academics-overline">
                 05 / THE VALUES THAT GUIDE US
               </span>
+
               <h2>
                 Learning with
                 <span> purpose and integrity.</span>
               </h2>
+
               <p>
                 Our work is guided by values that shape how we learn, teach,
                 work and contribute to society.
@@ -526,11 +551,13 @@ function Academics() {
           <div className="academics-container academics-cta-inner">
             <div className="academics-cta-copy">
               <span>YOUR LEARNING JOURNEY STARTS HERE</span>
+
               <h2>
                 Take the next step
                 <br />
                 in your education.
               </h2>
+
               <p>
                 Discover learning opportunities at Gracia Education Hub and
                 get in touch with our team for further information.
