@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import type { MouseEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 import {
   Menu,
@@ -46,10 +46,40 @@ const navigation = [
     label: "Subscriptions",
     href: "/subscriptions",
     dropdown: [
-      { label: "Day Subscription", href: "/subscriptions#day" },
-      { label: "Weekly Subscription", href: "/subscriptions#weekly" },
-      { label: "Monthly Subscription", href: "/subscriptions#monthly" },
-      { label: "Payment Methods", href: "/subscriptions#payments" },
+      {
+        label: "Data Analysis Packages",
+        href: "/subscriptions#data-analysis",
+      },
+      {
+        label: "Graphic Design Packages",
+        href: "/subscriptions#graphic-design",
+      },
+      {
+        label: "Payment Options",
+        href: "/subscriptions#payments",
+      },
+    ],
+  },
+  {
+    label: "Partnerships",
+    href: "/partnerships",
+    dropdown: [
+      {
+        label: "Partnership Opportunities",
+        href: "/partnerships#opportunities",
+      },
+      {
+        label: "Our Impact",
+        href: "/partnerships#impact",
+      },
+      {
+        label: "Make a Donation",
+        href: "/partnerships#donations",
+      },
+      {
+        label: "Partnership Enquiry",
+        href: "/partnerships#enquiry",
+      },
     ],
   },
   {
@@ -75,6 +105,8 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
+  const location = useLocation();
+
   const closeMenu = () => {
     setMenuOpen(false);
     setActiveDropdown(null);
@@ -90,6 +122,18 @@ export default function Navbar() {
     event: MouseEvent<HTMLAnchorElement>
   ) => {
     event.preventDefault();
+  };
+
+  // Determine which main navigation page is currently selected.
+  const isActivePage = (href: string) => {
+    if (href === "/") {
+      return location.pathname === "/";
+    }
+
+    return (
+      location.pathname === href ||
+      location.pathname.startsWith(`${href}/`)
+    );
   };
 
   return (
@@ -131,6 +175,7 @@ export default function Navbar() {
       {/* MAIN NAVIGATION */}
       <div className="main-header">
         <div className="container nav-container">
+
           {/* BRAND LOGO */}
           <Link
             to="/"
@@ -152,12 +197,15 @@ export default function Navbar() {
           >
             {navigation.map((item) => {
               const isOpen = activeDropdown === item.label;
+              const isActive = isActivePage(item.href);
 
               return (
                 <div
                   className={`nav-item ${
                     item.dropdown ? "has-dropdown" : ""
-                  } ${isOpen ? "dropdown-active" : ""}`}
+                  } ${isOpen ? "dropdown-active" : ""} ${
+                    isActive ? "active-page" : ""
+                  }`}
                   key={item.label}
                   onMouseEnter={() => {
                     if (window.innerWidth > 800 && item.dropdown) {
@@ -175,6 +223,7 @@ export default function Navbar() {
                       to={item.href}
                       className="nav-link"
                       onClick={closeMenu}
+                      aria-current={isActive ? "page" : undefined}
                     >
                       {item.label}
                     </Link>
@@ -209,6 +258,8 @@ export default function Navbar() {
                       <span className="dropdown-heading">
                         {item.label === "Academics"
                           ? "OUR EDUCATION PATHWAYS"
+                          : item.label === "Subscriptions"
+                          ? "OUR TRAINING PROGRAMMES"
                           : `EXPLORE ${item.label.toUpperCase()}`}
                       </span>
 
@@ -254,7 +305,9 @@ export default function Navbar() {
           {/* CONTACT BUTTON */}
           <Link
             to="/contact"
-            className="nav-cta"
+            className={`nav-cta ${
+              isActivePage("/contact") ? "active-page" : ""
+            }`}
             onClick={closeMenu}
           >
             Contact Us
@@ -274,6 +327,7 @@ export default function Navbar() {
           >
             {menuOpen ? <X size={25} /> : <Menu size={25} />}
           </button>
+
         </div>
       </div>
     </header>

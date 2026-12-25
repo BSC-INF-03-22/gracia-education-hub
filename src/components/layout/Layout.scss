@@ -1,3 +1,4 @@
+
 @use "../../styles/variables" as *;
 
 /* =========================================================
@@ -8,6 +9,7 @@ $gracia-green: #285b43;
 $gracia-dark: #173b2c;
 $gracia-deep: #102d22;
 $gracia-orange: #e98532;
+$gracia-orange-dark: #cc6d20;
 $gracia-light: #edf3ee;
 $gracia-muted: #b8c9bd;
 $gracia-white: #ffffff;
@@ -96,6 +98,8 @@ $gracia-white: #ffffff;
 ========================================================= */
 
 .main-header {
+  position: relative;
+  z-index: 1001;
   background: $gracia-white;
 }
 
@@ -173,7 +177,6 @@ $gracia-white: #ffffff;
   display: flex;
   align-items: center;
 
-  /* Dropdown visibility */
   &:hover > .nav-dropdown,
   &:focus-within > .nav-dropdown,
   &.dropdown-active > .nav-dropdown {
@@ -260,7 +263,7 @@ $gracia-white: #ffffff;
   position: absolute;
   top: calc(100% - 2px);
   left: -18px;
-  z-index: 1001;
+  z-index: 1002;
   width: 250px;
   padding: 13px;
   background: $gracia-white;
@@ -323,15 +326,40 @@ $gracia-white: #ffffff;
   padding: 13px 18px;
   background: $gracia-orange;
   color: $gracia-white;
+  border: 1px solid $gracia-orange;
   border-radius: 3px;
   font-size: 11px;
   font-weight: 750;
   white-space: nowrap;
-  transition: all 0.25s ease;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
 
-  &:hover {
-    background: $gracia-green;
+  &:hover,
+  &:focus {
+    background: $gracia-orange-dark;
+    border-color: $gracia-orange-dark;
+    color: $gracia-white;
     transform: translateY(-2px);
+  }
+
+  /* Keep the button orange on the Contact page */
+  &.active-page {
+    background: $gracia-orange;
+    border-color: $gracia-orange;
+    color: $gracia-white;
+  }
+
+  &.active-page:hover,
+  &.active-page:focus {
+    background: $gracia-orange-dark;
+    border-color: $gracia-orange-dark;
+    color: $gracia-white;
+  }
+
+  &::after {
+    display: none !important;
   }
 }
 
@@ -855,7 +883,7 @@ $gracia-white: #ffffff;
 
     svg:first-child {
       flex-shrink: 0;
-      color: #e98532;
+      color: $gracia-orange;
     }
 
     svg:last-child {
@@ -864,14 +892,14 @@ $gracia-white: #ffffff;
     }
 
     &:hover {
-      color: #e98532;
+      color: $gracia-orange;
     }
   }
 }
 
 .footer-social-description {
   margin-top: 12px;
-  color: #b8c9bd;
+  color: $gracia-muted;
   font-size: 12px;
   line-height: 1.7;
 }
@@ -949,4 +977,130 @@ $gracia-white: #ffffff;
     width: 210px;
     height: 85px;
   }
+}
+
+/* =========================================================
+   ACTIVE PAGE NAVIGATION
+   Green label + orange underline
+========================================================= */
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  color: #27342d;
+  font-weight: 600;
+
+  &::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: $gracia-orange;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.25s ease;
+  }
+
+  &:hover {
+    color: $gracia-green;
+
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* CURRENTLY SELECTED PAGE */
+
+.nav-item.active-page > .nav-link-wrapper > .nav-link {
+  color: $gracia-green;
+  font-weight: 800;
+
+  &::after {
+    transform: scaleX(1);
+  }
+}
+
+.nav-item.active-page:hover > .nav-link-wrapper > .nav-link::after {
+  transform: scaleX(1);
+}
+
+/* DROPDOWN ARROW */
+
+.nav-dropdown-toggle {
+  color: #69766e;
+
+  &:hover {
+    color: $gracia-orange;
+  }
+}
+
+.nav-item.active-page .nav-dropdown-toggle {
+  color: $gracia-green;
+}
+
+/* =========================================================
+   CONTACT BUTTON: ALWAYS ORANGE
+========================================================= */
+
+.nav-cta,
+.nav-cta.active-page {
+  background: $gracia-orange !important;
+  border-color: $gracia-orange !important;
+  color: $gracia-white !important;
+}
+
+.nav-cta:hover,
+.nav-cta:focus,
+.nav-cta.active-page:hover,
+.nav-cta.active-page:focus {
+  background: $gracia-orange-dark !important;
+  border-color: $gracia-orange-dark !important;
+  color: $gracia-white !important;
+}
+
+/* Never show active underline on Contact Us button */
+
+.nav-cta::after,
+.nav-cta.active-page::after {
+  display: none !important;
+}
+
+/* =========================================================
+   MOBILE NAVIGATION ENHANCEMENTS
+========================================================= */
+
+@media (max-width: 800px) {
+  .nav-link {
+    min-height: 45px;
+
+    &::after {
+      right: auto;
+      bottom: 3px;
+      left: 0;
+      width: 35px;
+      height: 2px;
+    }
+  }
+
+  .nav-item.active-page > .nav-link-wrapper > .nav-link::after {
+    transform: scaleX(1);
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+.nav-link:focus-visible,
+.nav-dropdown-toggle:focus-visible,
+.nav-cta:focus-visible,
+.mobile-menu-toggle:focus-visible {
+  outline: 3px solid rgba(233, 133, 50, 0.45);
+  outline-offset: 4px;
 }

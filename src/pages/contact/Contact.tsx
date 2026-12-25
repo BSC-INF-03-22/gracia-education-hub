@@ -6,7 +6,7 @@ import {
   ArrowUpRight,
   UsersRound,
   Megaphone,
-  BriefcaseBusiness,
+  
   ChartNoAxesCombined,
   Monitor,
   GraduationCap,
@@ -72,11 +72,11 @@ const departments = [
       "Community engagement",
       "Promotional activities",
     ],
-    officer: "To be confirmed",
-    phone: "To be provided",
-    email: "To be provided",
+    officer: "Emily Manase",
+    phone: "+265 888410360",
+    email: "emilymanase31@gmail.com",
   },
-  {
+  /*{
     number: "02",
     name: "Programme and Operations",
     description:
@@ -91,25 +91,26 @@ const departments = [
     officer: "To be confirmed",
     phone: "To be provided",
     email: "To be provided",
-  },
+  },*/
+  {
+  number: "02",
+  name: "Monitoring and Evaluation",
+  description:
+    "Monitors institutional programmes, evaluates performance and promotes accountability and continuous improvement.",
+  icon: ChartNoAxesCombined,
+  responsibilities: [
+    "Programme monitoring and assessment",
+    "Performance data collection and analysis",
+    "Evaluation reporting and recommendations",
+    "Quality improvement and accountability",
+  ],
+  officer: "Hanifa Aidin Nasala",
+  phone: "+265 982698153",
+  email: "aidinhanif@gmail.com",
+},
+  
   {
     number: "03",
-    name: "Finance and Investments",
-    description:
-      "Supports financial administration, investment-related activities, financial planning and responsible management of organisational resources.",
-    icon: ChartNoAxesCombined,
-    responsibilities: [
-      "Financial administration",
-      "Investment activities",
-      "Financial planning",
-      "Resource management",
-    ],
-    officer: "To be confirmed",
-    phone: "To be provided",
-    email: "To be provided",
-  },
-  {
-    number: "04",
     name: "ICT and Digital Skills",
     description:
       "Supports information technology, digital learning, technical services and the development of practical digital skills.",
@@ -120,9 +121,9 @@ const departments = [
       "Technology-related training",
       "Digital learning support",
     ],
-    officer: "To be confirmed",
-    phone: "To be provided",
-    email: "To be provided",
+    officer: "Paul Matewere",
+    phone: "+265 882266911",
+    email: "paulmatewere05@gmail.com",
   },
 ];
 
@@ -316,8 +317,7 @@ const Contact = () => {
             </div>
 
             <p className="department-note">
-              Department officers and direct contact details will be published
-              once officially confirmed.
+              
             </p>
 
           </div>

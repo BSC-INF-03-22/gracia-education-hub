@@ -444,7 +444,7 @@ function Home() {
           <div className="container">
             <div className="section-heading pathways-heading">
               <span className="section-eyebrow">
-                EDUCATION · TRAINING · DEVELOPMENT
+                PATHWAYS
               </span>
 
               <h2>Explore our education pathways.</h2>
@@ -636,10 +636,7 @@ function Home() {
           </div>
         </section>
 
-        {/* =====================================================
-            MESSAGE FROM THE CHIEF EXECUTIVE OFFICER
-            Positioned immediately after WHO WE ARE
-        ===================================================== */}
+        {/* MESSAGE FROM THE CHIEF EXECUTIVE OFFICER */}
 
         <section className="ceo-message-section section">
           <div className="container">
@@ -650,8 +647,6 @@ function Home() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.7 }}
             >
-              {/* CEO PHOTOGRAPH */}
-
               <div className="ceo-message-image">
                 <img
                   src={ceoImage}
@@ -665,8 +660,6 @@ function Home() {
                   </strong>
                 </div>
               </div>
-
-              {/* CEO REMARKS */}
 
               <div className="ceo-message-content">
                 <span className="section-eyebrow">
@@ -742,7 +735,7 @@ function Home() {
           <div className="container">
             <div className="section-heading purpose-heading">
               <span className="section-eyebrow">
-                OUR PURPOSE
+                PURPOSE
               </span>
 
               <h2>
@@ -850,36 +843,24 @@ function Home() {
                   focusIcons[area.toLowerCase()] || BookOpen;
 
                 return (
-                  <motion.article
+                  <article
                     className="focus-card"
                     key={area}
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{
-                      duration: 0.4,
-                      delay: index * 0.045,
-                    }}
                   >
                     <div className="focus-card-top">
                       <span className="focus-card-number">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-
-                      <ArrowUpRight
-                        className="focus-arrow"
-                        size={19}
-                      />
                     </div>
 
                     <div className="focus-card-icon">
-                      <Icon size={25} strokeWidth={1.7} />
+                      <Icon size={52} strokeWidth={1.7} />
                     </div>
 
                     <h3>{area}</h3>
 
                     <div className="focus-card-bottom-line" />
-                  </motion.article>
+                  </article>
                 );
               })}
             </div>
@@ -932,36 +913,24 @@ function Home() {
                   valueIcons[value.toLowerCase()] || Sparkles;
 
                 return (
-                  <motion.article
+                  <article
                     className="value-item"
                     key={value}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{
-                      duration: 0.4,
-                      delay: index * 0.08,
-                    }}
                   >
                     <div className="value-top">
                       <span className="value-number">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-
-                      <ArrowUpRight
-                        className="value-arrow"
-                        size={19}
-                      />
                     </div>
 
                     <div className="value-icon">
-                      <Icon size={27} strokeWidth={1.7} />
+                      <Icon size={52} strokeWidth={1.7} />
                     </div>
 
                     <h3>{value}</h3>
 
                     <div className="value-bottom-line" />
-                  </motion.article>
+                  </article>
                 );
               })}
             </div>

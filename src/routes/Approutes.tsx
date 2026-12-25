@@ -7,6 +7,7 @@ import Subscriptions from "../pages/subscriptions/Subscriptions";
 import Contact from "../pages/contact/Contact";
 import Academics from "../pages/academics/Academics";
 import Media from "../pages/media/Media";
+import Partnerships from "../pages/partnerships/Partnerships";
 
 /* =========================================================
    GLOBAL PAGE AND SECTION SCROLLING
@@ -67,6 +68,7 @@ export default function AppRoutes() {
         <Route path="/contact" element={<Contact />} />
         <Route path="/academics" element={<Academics />} />
         <Route path="/media" element={<Media />} />
+        <Route path="/partnerships" element={<Partnerships />} />
 
         {/* PORTALS DISABLED FOR PUBLIC PRODUCTION */}
 

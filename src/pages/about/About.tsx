@@ -38,6 +38,7 @@ import institutionImage from "../../assets/images/optimized/Gracia Education Hub
 
 import "./About.scss";
 
+
 const teamPhotoFiles = import.meta.glob(
   "../../assets/images/optimized/*.webp",
   {
@@ -97,35 +98,35 @@ const teamMembers = [
     name: "Emily Manase",
     position: "Marketing and Communication Officer",
     photo: "4.webp",
-    confirmed: false,
+    confirmed: true,
   },
   {
     number: "04",
-    name: "Profile to be updated",
-    position: "Programme / Operations Manager",
+    name: "Hanifa Aidin Nasala",
+    position: "Monitoring and Evaluation Officer",
     photo: "5.webp",
-    confirmed: false,
+    confirmed: true,
   },
   {
     number: "05",
     name: "Cosmas Davison Simenti",
     position: "Designer lead",
     photo: "6.webp",
-    confirmed: false,
+    confirmed: true,
   },
   {
     number: "06",
     name: "Paul Matewere",
     position: "ICT and Digital Skills",
     photo: "8.webp",
-    confirmed: false,
+    confirmed: true,
   },
   {
     number: "07",
     name: "Oscar Taombe",
     position: "Social Media and Digital Marketing",
     photo: "1.webp",
-    confirmed: false,
+    confirmed: true,
   },
 ];
 
