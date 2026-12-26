@@ -180,10 +180,10 @@ function Media() {
                 NEWSROOM
               </span>
 
-              <h3>News and updates will appear here.</h3>
+              <h3>NO updates currently available.</h3>
 
               <p>
-                This section will feature official Gracia announcements,
+                This section features official Gracia announcements,
                 educational updates, institutional developments and
                 important opportunities.
               </p>
@@ -231,8 +231,7 @@ function Media() {
 
               <p>
                 Photographs of Gracia students, educators, practical
-                training, institutional activities and events will
-                be showcased here.
+                training, institutional activities and events.
               </p>
 
               <Link to="/contact" className="media-text-link">
@@ -274,11 +273,11 @@ function Media() {
                 EVENTS CALENDAR
               </span>
 
-              <h3>Upcoming events will be published here.</h3>
+              <h3>No upcoming events currently available.</h3>
 
               <p>
-                Visit this section for confirmed event announcements,
-                programme information, schedules and other institutional
+                Event announcements,
+              programme information, schedules and other institutional
                 activities.
               </p>
 
