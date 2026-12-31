@@ -123,7 +123,7 @@ export default function Footer() {
 
             <a href="tel:0984333047">
               <Phone size={15} />
-              <span>0984 333 089</span>
+              <span>0984 333 047</span>
             </a>
 
             <a href="mailto:graciaadmin01@gmail.com">
