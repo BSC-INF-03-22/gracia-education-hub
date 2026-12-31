@@ -519,7 +519,7 @@ const Contact = () => {
               </a>
 
               <a
-                href="tel:0984333089"
+                href="tel:0984333047"
                 className="general-contact-item"
               >
                 <Phone size={21} />

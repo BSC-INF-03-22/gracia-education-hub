@@ -530,7 +530,7 @@ function About() {
                 </a>
 
                 <a
-                  href="tel:0984333089"
+                  href="tel:0984333047"
                   className="about-contact-item"
                 >
                   <span className="about-contact-icon">
@@ -539,7 +539,7 @@ function About() {
 
                   <span className="about-contact-text">
                     <small>GENERAL ENQUIRIES</small>
-                    <strong>0984 333 089</strong>
+                    <strong>0984 333 047</strong>
                   </span>
 
                   <ArrowUpRight size={18} />
