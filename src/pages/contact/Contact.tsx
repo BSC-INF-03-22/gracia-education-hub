@@ -526,7 +526,7 @@ const Contact = () => {
 
                 <div>
                   <span>TELEPHONE</span>
-                  <p>0984 333 089</p>
+                  <p>0984 333 047</p>
                 </div>
               </a>
 
